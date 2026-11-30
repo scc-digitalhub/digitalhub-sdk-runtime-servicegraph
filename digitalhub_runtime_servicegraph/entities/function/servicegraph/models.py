@@ -23,4 +23,4 @@ class ServicegraphSourceCode(SourceCode):
     """Source code model for Servicegraph functions."""
 
     DEFAULT_LANG: ClassVar[str | None] = "yaml"
-    lang: Lang = Field(default=Lang.YAML.value)
+    lang: Lang = Field(default=Lang.YAML, validate_default=True)
