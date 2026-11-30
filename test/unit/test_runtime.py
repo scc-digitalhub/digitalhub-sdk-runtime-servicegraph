@@ -3,6 +3,8 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 
 from digitalhub_runtime_servicegraph.runtimes.runtime import RuntimeServicegraph
@@ -14,13 +16,13 @@ class TestRuntimeServicegraph:
     def _make_runtime(self) -> RuntimeServicegraph:
         return RuntimeServicegraph(project="test-project")
 
-    def _make_run(self, task_kind: str) -> dict:
-        return {
-            "spec": {
-                "function": "servicegraph://projects/p/functions/servicegraph/fn:v1",
-                "task": f"{task_kind}://projects/p/functions/servicegraph/fn:v1",
-            }
-        }
+    def _make_run(self, task_kind: str) -> SimpleNamespace:
+        return SimpleNamespace(
+            spec=SimpleNamespace(
+                function="servicegraph://projects/p/functions/servicegraph/fn:v1",
+                task=f"{task_kind}://projects/p/functions/servicegraph/fn:v1",
+            )
+        )
 
     def test_run_raises_not_implemented_for_serve(self):
         runtime = self._make_runtime()
