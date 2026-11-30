@@ -1,14 +1,6 @@
 {
   "version": 0,
   "files": {
-    "digitalhub_runtime_servicegraph/entities/function/servicegraph/crud.py": [
-      {
-        "rule": "invalid-explicit-return",
-        "startColumn": 11,
-        "endColumn": 5,
-        "lineCount": 14
-      }
-    ],
     "digitalhub_runtime_servicegraph/entities/function/servicegraph/entity.py": [
       {
         "rule": "incompatible-mutable-override",

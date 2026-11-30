@@ -47,7 +47,7 @@ def new_function_servicegraph(
     if code is not None and code_src is not None:
         raise ValueError("Only one of 'code' or 'code_src' can be provided.")
 
-    return new_function(
+    function = new_function(
         project=project,
         name=name,
         kind=EntityKinds.FUNCTION_SERVICEGRAPH.value,
@@ -61,3 +61,4 @@ def new_function_servicegraph(
         code=code,
         code_src=code_src,
     )
+    return typing.cast("FunctionServicegraph", function)
