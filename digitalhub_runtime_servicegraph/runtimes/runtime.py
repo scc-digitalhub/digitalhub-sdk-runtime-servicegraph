@@ -20,11 +20,6 @@ class RuntimeServicegraph(Runtime):
     def run(self, run: Run) -> dict:
         """
         Run function.
-
-        Returns
-        -------
-        dict
-            Status of the executed run.
         """
         task_kind = EntityRef.parse(run.spec.task).kind
         raise NotImplementedError(f"Local execution not implemented for task kind: {task_kind}")
