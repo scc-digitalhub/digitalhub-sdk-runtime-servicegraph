@@ -3,13 +3,10 @@
 # SPDX-License-Identifier: Apache-2.0
 from __future__ import annotations
 
-from unittest import mock
-
 import pytest
 from digitalhub.factory.registry import registry
 
 from digitalhub_runtime_servicegraph.entities._commons.enums import EntityKinds
-from digitalhub_runtime_servicegraph.entities.function.servicegraph.crud import new_function_servicegraph
 from digitalhub_runtime_servicegraph.entities.function.servicegraph.entity import FunctionServicegraph
 from digitalhub_runtime_servicegraph.entities.function.servicegraph.models import ServicegraphSourceCode
 from digitalhub_runtime_servicegraph.entities.function.servicegraph.spec import FunctionSpecServicegraph
@@ -60,9 +57,3 @@ class TestFunctionSpecServicegraph:
 
         with pytest.raises(TypeError, match="image"):
             builder.build(kind=builder.ENTITY_KIND, project="project", name="function", code="services: {}", image="x")
-
-    def test_new_function_servicegraph_takes_no_image(self):
-        crud = "digitalhub_runtime_servicegraph.entities.function.servicegraph.crud"
-        with mock.patch(f"{crud}.new_function") as new_function, pytest.raises(TypeError, match="image"):
-            new_function_servicegraph(project="project", name="function", code="services: {}", image="x")
-        new_function.assert_not_called()

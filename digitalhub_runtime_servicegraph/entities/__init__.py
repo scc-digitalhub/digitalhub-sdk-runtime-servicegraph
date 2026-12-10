@@ -4,20 +4,15 @@
 
 from digitalhub.plugins import (
     Action,
-    BuilderDef,
-    CrudPlugin,
     ExecFamily,
     ExecutableActions,
-    FunctionBuilder,
-    RunBuilder,
+    FunctionDef,
+    RunDef,
     SourceBuilderMixin,
-    Status,
-    Task,
-    TaskBuilder,
+    TaskDef,
 )
 
 from digitalhub_runtime_servicegraph.entities._commons.enums import EntityKinds
-from digitalhub_runtime_servicegraph.entities.function.servicegraph.crud import new_function_servicegraph
 from digitalhub_runtime_servicegraph.entities.function.servicegraph.entity import FunctionServicegraph
 from digitalhub_runtime_servicegraph.entities.function.servicegraph.spec import FunctionSpecServicegraph
 from digitalhub_runtime_servicegraph.entities.run._base.entity import RunServicegraphRun
@@ -26,30 +21,20 @@ from digitalhub_runtime_servicegraph.entities.run.serve.spec import RunSpecServi
 from digitalhub_runtime_servicegraph.entities.task.serve.spec import TaskSpecServicegraphServe
 
 servicegraph = ExecFamily(
-    executable=BuilderDef(
+    executable=FunctionDef(
         EntityKinds.FUNCTION_SERVICEGRAPH,
-        FunctionServicegraph,
         FunctionSpecServicegraph,
-        Status,
-        base=FunctionBuilder,
+        entity=FunctionServicegraph,
         mixins=(SourceBuilderMixin,),
-        shortcuts=(CrudPlugin(new_function_servicegraph),),
     ),
     actions={
         ExecutableActions.SERVE: Action(
-            task=BuilderDef(
-                EntityKinds.TASK_SERVICEGRAPH_SERVE,
-                Task,
-                TaskSpecServicegraphServe,
-                Status,
-                base=TaskBuilder,
-            ),
-            run=BuilderDef(
+            task=TaskDef(EntityKinds.TASK_SERVICEGRAPH_SERVE, TaskSpecServicegraphServe),
+            run=RunDef(
                 EntityKinds.RUN_SERVICEGRAPH_SERVE,
-                RunServicegraphRun,
                 RunSpecServicegraphRunServe,
-                RunStatusServicegraphRun,
-                base=RunBuilder,
+                entity=RunServicegraphRun,
+                status=RunStatusServicegraphRun,
             ),
         ),
     },
