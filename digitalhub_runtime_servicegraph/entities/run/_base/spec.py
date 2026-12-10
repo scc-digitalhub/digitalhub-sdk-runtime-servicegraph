@@ -11,5 +11,4 @@ class RunSpecServicegraphRun(RunSpecFunction):
     """RunSpecServicegraphRun specifications."""
 
     source: dict | None = None
-    image: str | None = None
     parameters: dict | None = None

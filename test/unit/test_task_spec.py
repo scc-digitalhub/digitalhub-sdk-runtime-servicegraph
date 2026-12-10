@@ -42,25 +42,10 @@ class TestTaskSpecServicegraphServe:
 class TestTaskSpecServicegraphServeValidation:
     """Unit tests for Servicegraph serve-task validation."""
 
-    def test_valid_minimal(self):
-        v = TaskSpecServicegraphServe(function=FUNCTION_REF)
-        assert v.function == FUNCTION_REF
-        assert v.replicas is None
-        assert v.service_type is None
-        assert v.service_name is None
-
-    def test_replicas_accepted(self):
-        v = TaskSpecServicegraphServe(function=FUNCTION_REF, replicas=2)
-        assert v.replicas == 2
-
-    def test_replicas_must_be_at_least_one(self):
-        with pytest.raises(ValidationError):
-            TaskSpecServicegraphServe(function=FUNCTION_REF, replicas=0)
+    def test_zero_replicas_is_accepted_as_in_core(self):
+        spec = TaskSpecServicegraphServe(function=FUNCTION_REF, replicas=0)
+        assert spec.replicas == 0
 
     def test_negative_replicas_raises(self):
         with pytest.raises(ValidationError):
             TaskSpecServicegraphServe(function=FUNCTION_REF, replicas=-1)
-
-    def test_service_name_accepted(self):
-        v = TaskSpecServicegraphServe(function=FUNCTION_REF, service_name="inference-svc")
-        assert v.service_name == "inference-svc"

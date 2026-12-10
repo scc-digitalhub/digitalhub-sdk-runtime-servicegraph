@@ -17,7 +17,6 @@ if typing.TYPE_CHECKING:
 def new_function_servicegraph(
     project: str,
     name: str,
-    image: str | None = None,
     source: dict | None = None,
     code: str | None = None,
     code_src: str | None = None,
@@ -56,7 +55,6 @@ def new_function_servicegraph(
         description=description,
         labels=labels,
         embedded=embedded,
-        image=image,
         source=source,
         code=code,
         code_src=code_src,

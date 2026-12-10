@@ -4,10 +4,8 @@
 
 from __future__ import annotations
 
-from digitalhub.plugins import TaskSpecFunction
-
-from digitalhub_runtime_servicegraph.entities._mixin.execution.spec import ServicegraphServeSpecMixin
+from digitalhub.plugins import ServeSpecMixin, TaskSpecFunction
 
 
-class TaskSpecServicegraphServe(TaskSpecFunction, ServicegraphServeSpecMixin):
+class TaskSpecServicegraphServe(TaskSpecFunction, ServeSpecMixin):
     """TaskSpecServicegraphServe specifications."""

@@ -25,10 +25,6 @@ from digitalhub_runtime_servicegraph.entities.run._base.status import RunStatusS
 from digitalhub_runtime_servicegraph.entities.run.serve.spec import RunSpecServicegraphRunServe
 from digitalhub_runtime_servicegraph.entities.task.serve.spec import TaskSpecServicegraphServe
 
-# Imported on first use: the entities register even when the runtime cannot be
-# imported, and the import error is reported when a run executes locally.
-RUNTIME_SERVICEGRAPH_BUILDER = "digitalhub_runtime_servicegraph.runtimes.builder:RuntimeServicegraphBuilder"
-
 servicegraph = ExecFamily(
     executable=BuilderDef(
         EntityKinds.FUNCTION_SERVICEGRAPH,
@@ -57,7 +53,6 @@ servicegraph = ExecFamily(
             ),
         ),
     },
-    runtime_builder=RUNTIME_SERVICEGRAPH_BUILDER,
 )
 
 entity_plugins = (*servicegraph.plugins(),)

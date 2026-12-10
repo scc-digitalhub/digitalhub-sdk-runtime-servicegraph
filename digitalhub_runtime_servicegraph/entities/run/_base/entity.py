@@ -14,9 +14,3 @@ class RunServicegraphRun(ServeRunMixin, Run[RunSpecServicegraphRun, RunStatusSer
     """
     RunServicegraphRun class.
     """
-
-    def _setup_execution(self) -> None:
-        """
-        Setup run execution.
-        """
-        self.refresh()
