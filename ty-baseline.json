@@ -1,13 +1,4 @@
 {
   "version": 0,
-  "files": {
-    "digitalhub_runtime_servicegraph/entities/function/servicegraph/models.py": [
-      {
-        "rule": "incompatible-attribute-override",
-        "startColumn": 4,
-        "endColumn": 8,
-        "lineCount": 1
-      }
-    ]
-  }
+  "files": {}
 }
