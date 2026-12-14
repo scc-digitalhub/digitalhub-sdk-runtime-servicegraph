@@ -4,8 +4,7 @@
 
 from __future__ import annotations
 
-from digitalhub.plugins import Function, SourceEntityMixin
-from digitalhub.utils.file_utils import get_file_mime_type
+from digitalhub.plugins import Function, SourceEntityMixin, get_file_mime_type
 
 from digitalhub_runtime_servicegraph.entities.function.servicegraph.spec import FunctionSpecServicegraph
 
